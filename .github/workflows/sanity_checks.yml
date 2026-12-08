@@ -22,7 +22,7 @@ jobs:
       matrix-ubuntu: ${{ steps.ubuntu.outputs.matrix }}
       need-build: ${{ steps.sanity-checks.outputs.need-build }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
@@ -37,7 +37,7 @@ jobs:
 
       - name: Restore sources
         id: restore
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           key: ${{ steps.cache-key.outputs.cache-key }}
           path: subprojects/packagecache
@@ -48,7 +48,7 @@ jobs:
         run: tools/internalize_sources.py download
 
       - name: Save sources
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: steps.restore.outputs.cache-hit != 'true'
         with:
           key: ${{ steps.cache-key.outputs.cache-key }}
@@ -121,12 +121,12 @@ jobs:
       matrix:
         include: ${{ fromJson(needs.prelude.outputs.matrix-ubuntu) }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
       - name: Install Python ${{ matrix.python }}
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         if: matrix.python
         with:
           python-version: ${{ matrix.python }}
@@ -143,7 +143,7 @@ jobs:
           python3 -m pip install --pre meson
 
       - name: Restore sources
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           key: ${{ needs.prelude.outputs.cache-key }}
           path: subprojects/packagecache
@@ -173,7 +173,7 @@ jobs:
       matrix:
         include: ${{ fromJson(needs.prelude.outputs.matrix-alpine) }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
@@ -181,7 +181,7 @@ jobs:
       - name: Create work directory
         run: mkdir -p $HOME/work
 
-      - uses: jirutka/setup-alpine@v1
+      - uses: jirutka/setup-alpine@ae3b3ddba35054804fc4a3507b519fa7e8152050 # v1
         with:
           arch: ${{ matrix.platform }}
           # https://github.com/jirutka/setup-alpine/pull/22
@@ -198,7 +198,7 @@ jobs:
         run: sudo update-binfmts --disable qemu-arm
 
       - name: Restore sources
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           key: ${{ needs.prelude.outputs.cache-key }}
           path: subprojects/packagecache
@@ -240,14 +240,14 @@ jobs:
           - platform: x86
             runner: windows-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
       # Install a 32-bit Python so building related stuff work.
       - name: Setup x86 Python
         if: matrix.platform == 'x86'
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           architecture: 'x86'
           python-version: '3.12'
@@ -257,12 +257,12 @@ jobs:
           python -m pip install license-expression
           python -m pip install --pre meson
 
-      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
         with:
           arch: ${{ matrix.platform }}
 
       - name: Restore sources
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           key: ${{ needs.prelude.outputs.cache-key }}
           path: subprojects/packagecache
@@ -288,7 +288,7 @@ jobs:
           - platform: x64
             runner: windows-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
@@ -298,14 +298,14 @@ jobs:
           python -m pip install --pre meson
 
       - name: Restore sources
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           key: ${{ needs.prelude.outputs.cache-key }}
           path: subprojects/packagecache
           enableCrossOsArchive: true
           fail-on-cache-miss: true
 
-      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
         with:
           arch: ${{ matrix.platform }}
 
@@ -333,11 +333,11 @@ jobs:
           - platform: CLANGARM64
             runner: windows-11-arm
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
-      - uses: msys2/setup-msys2@v2
+      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2
         with:
           msystem: ${{ matrix.platform }}
           install: >-
@@ -362,7 +362,7 @@ jobs:
           python -m pip install --pre meson
 
       - name: Restore sources
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           key: ${{ needs.prelude.outputs.cache-key }}
           path: subprojects/packagecache
@@ -389,13 +389,13 @@ jobs:
           - platform: x86_64
             runner: macos-26-intel
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
       - run: brew update
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
 
@@ -406,7 +406,7 @@ jobs:
           python3 -m pip install --pre meson
 
       - name: Restore sources
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           key: ${{ needs.prelude.outputs.cache-key }}
           path: subprojects/packagecache
